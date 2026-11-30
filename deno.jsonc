@@ -24,6 +24,8 @@
     "setup": "lefthook install",
     // Run tests
     "test": "deno test --permission-set tests/",
+    // Run all tests
+    "test:all": "deno test --permission-set tests/",
   },
 
   // Default permissions for tasks

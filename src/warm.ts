@@ -97,17 +97,15 @@ async function warmService(name: string, uri: string): Promise<WarmResult> {
   const healthUrl = `${uri}/health`;
 
   const start = performance.now();
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
-
     const response = await fetch(healthUrl, {
       method: "GET",
       signal: controller.signal,
     });
 
-    clearTimeout(timeoutId);
     const latencyMs = Math.round(performance.now() - start);
 
     if (response.ok) {
@@ -129,5 +127,8 @@ async function warmService(name: string, uri: string): Promise<WarmResult> {
       latencyMs,
       error,
     };
+  } finally {
+    // Clear the timeout on every path, so a failed fetch leaks no timer
+    clearTimeout(timeoutId);
   }
 }
