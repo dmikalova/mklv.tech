@@ -18,3 +18,17 @@ Deno.test("root serves index.html", async () => {
   const text = await res.text();
   assertEquals(text.includes("mklv.tech"), true);
 });
+
+Deno.test("robots.txt blocks AI crawlers and allows search engines", async () => {
+  const res = await app.fetch(new Request("http://localhost/robots.txt"));
+
+  assertEquals(res.status, 200);
+  assertEquals(
+    res.headers.get("Content-Type")?.startsWith("text/plain"),
+    true,
+  );
+  const text = await res.text();
+  assertEquals(text.includes("User-agent: GPTBot"), true);
+  assertEquals(text.includes("User-agent: ClaudeBot"), true);
+  assertEquals(text.includes("Content-Signal: search=yes"), true);
+});
