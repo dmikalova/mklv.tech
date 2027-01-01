@@ -1,0 +1,74 @@
+package web
+
+import (
+	"github.com/dmikalova/mklv-ui/layout"
+	"github.com/dmikalova/mklv-ui/legal"
+)
+
+const tagline = "Personal projects by David Mikalova"
+
+templ about() {
+	<p>
+		The home page of the projects of David Mikalova. Sign in to see the tools
+		that your account can use.
+	</p>
+}
+
+// Home is the landing page. It shows a tool only to a user with its role.
+templ Home(v HomeView) {
+	@layout.Shell(Site, layout.Page{Path: "/"}) {
+		<main class="home">
+			<h1 class="name">mklv.tech</h1>
+			<p class="tagline">{ tagline }</p>
+			if len(v.Tools) > 0 {
+				<h2>Your tools</h2>
+				<ul class="links">
+					for _, t := range v.Tools {
+						@entry(t.URL, t.Name, t.Text)
+					}
+				</ul>
+				<h2>Projects</h2>
+			}
+			<ul class="links">
+				@entry("https://keyforge.cards", "keyforge.cards", "Fan sites for the KeyForge card game")
+				@entry("https://github.com/dmikalova", "GitHub", "The source code of the projects")
+			</ul>
+			if !v.SignedIn {
+				<a class="mk-button mk-primary sign-in" href={ templ.SafeURL(v.SignIn) }>Sign in</a>
+			} else if len(v.Tools) == 0 {
+				<p class="note">Your account has no access to a tool.</p>
+			}
+			<footer>
+				<a href={ templ.SafeURL(legal.PrivacyPath) }>Privacy</a>
+				<a href={ templ.SafeURL(legal.TermsPath) }>Terms of use</a>
+			</footer>
+		</main>
+	}
+}
+
+templ entry(url, name, text string) {
+	<li>
+		<a class="entry" href={ templ.SafeURL(url) }>
+			<span class="entry-name">{ name }</span>
+			<span class="entry-text">{ text }</span>
+		</a>
+	</li>
+}
+
+// Privacy is the privacy policy of all the sites of mklv.tech.
+templ Privacy() {
+	@legalPages.Privacy(Site, layout.Page{
+		Title:       "Privacy",
+		Description: "What the mklv.tech sites keep, and why.",
+		Path:        legal.PrivacyPath,
+	})
+}
+
+// Terms is the terms of use of all the sites of mklv.tech.
+templ Terms() {
+	@legalPages.Terms(Site, layout.Page{
+		Title:       "Terms of use",
+		Description: "The terms of use of the mklv.tech sites.",
+		Path:        legal.TermsPath,
+	})
+}

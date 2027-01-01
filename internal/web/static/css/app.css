@@ -1,0 +1,92 @@
+/* The theme of mklv-ui sets the color roles. This file only places the parts
+   of the home page. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  line-height: 1.5;
+}
+
+.home {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 12vh, 7rem) 1rem 2rem;
+}
+
+.home .name {
+  margin: 0;
+  color: var(--primary);
+  font-size: clamp(2.5rem, 12vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.home .tagline {
+  margin: 0.5rem 0 2.5rem;
+  color: var(--on-surface-variant);
+  font-size: 1.125rem;
+}
+
+.home h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.links {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: block;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--outline-variant);
+  border-radius: 0.75rem;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  text-decoration: none;
+}
+
+.entry:hover {
+  border-color: var(--primary);
+}
+
+.entry:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.entry-name {
+  display: block;
+  font-weight: 600;
+}
+
+.entry-text,
+.note,
+.home footer {
+  color: var(--on-surface-variant);
+  font-size: 0.9rem;
+}
+
+.sign-in,
+.note {
+  margin: 1.5rem 0 0;
+}
+
+.home footer {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.home footer a {
+  color: inherit;
+}
