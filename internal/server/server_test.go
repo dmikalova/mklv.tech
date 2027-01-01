@@ -241,7 +241,7 @@ func TestHomeSignedOut(t *testing.T) {
 		`href="/privacy"`, `href="/terms"`,
 		`<link rel="canonical" href="https://mklv.tech/">`,
 	)
-	hasNot(t, page, tasksURL, toolsHead, "unsubscribe")
+	hasNot(t, page, tasksURL, toolsHead, "unsubscribe", "<footer")
 	isPrivate(t, w)
 }
 
@@ -367,9 +367,8 @@ func TestTheLegalPages(t *testing.T) {
 		has(t, page, append(texts,
 			`<link rel="canonical" href="https://mklv.tech`+path+`">`,
 			`<a href="mailto:support@mklv.tech">support@mklv.tech</a>`,
-			`<a href="/privacy">Privacy</a>`, `<a href="/terms">Terms of use</a>`,
 		)...)
-		hasNot(t, page, "keyforge.cards", "kf_", "kf-")
+		hasNot(t, page, "keyforge.cards", "kf_", "kf-", "<footer")
 
 		// The text is the same for each reader, so a session changes nothing.
 		in := session(t, func(c *client.Claims) { c.Expires -= 3600 })

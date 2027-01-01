@@ -70,8 +70,7 @@ body {
 }
 
 .entry-text,
-.note,
-.home footer {
+.note {
   color: var(--on-surface-variant);
   font-size: 0.9rem;
 }
@@ -79,14 +78,4 @@ body {
 .sign-in,
 .note {
   margin: 1.5rem 0 0;
-}
-
-.home footer {
-  display: flex;
-  gap: 1.25rem;
-  margin-top: 3rem;
-}
-
-.home footer a {
-  color: inherit;
 }

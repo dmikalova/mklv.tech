@@ -38,10 +38,6 @@ templ Home(v HomeView) {
 			} else if len(v.Tools) == 0 {
 				<p class="note">Your account has no access to a tool.</p>
 			}
-			<footer>
-				<a href={ templ.SafeURL(legal.PrivacyPath) }>Privacy</a>
-				<a href={ templ.SafeURL(legal.TermsPath) }>Terms of use</a>
-			</footer>
 		</main>
 	}
 }

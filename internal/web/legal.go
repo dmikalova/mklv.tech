@@ -3,7 +3,6 @@ package web
 import (
 	"time"
 
-	"github.com/dmikalova/mklv-ui/layout"
 	"github.com/dmikalova/mklv-ui/legal"
 )
 
@@ -22,7 +21,6 @@ var legalPages = must(legal.New(legal.Config{
 	Sites:   []string{string(Domain), "Tasks", "Vex"},
 	Intro: "One person makes and runs these sites. Anyone can make an account, but an " +
 		"account alone gives no access to Tasks.",
-	Home:  layout.Link{URL: "/", Label: "All mklv.tech sites"},
 	Email: contactEmail,
 
 	ThemeCookie: themeCookie,
