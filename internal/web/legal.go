@@ -17,7 +17,7 @@ const (
 // server data on any site (project-standards ADR 0012).
 var legalPages = must(legal.New(legal.Config{
 	Name:    string(Domain),
-	Changed: time.Date(2027, time.January, 1, 0, 0, 0, 0, time.UTC),
+	Changed: time.Date(2027, time.January, 2, 0, 0, 0, 0, time.UTC),
 	Sites:   []string{string(Domain), "Tasks", "Vex"},
 	Intro: "One person makes and runs these sites. Anyone can make an account, but an " +
 		"account alone gives no access to Tasks.",
@@ -41,9 +41,9 @@ var legalPages = must(legal.New(legal.Config{
 		{
 			Name: "Tasks:",
 			Text: "projects, tasks, notes, links to the work, and the cost of the agents that did " +
-				"it. Only the maintainer, the agents of the maintainer, and people with the site " +
-				"role for Tasks see them. They hold no account ID, so the download and the delete " +
-				"of an account do not include them.",
+				"it. Each row holds the ID of the account that owns it, and only that account, " +
+				"with its tokens, sees the row. The download and the delete of an account include " +
+				"them.",
 		},
 		{
 			Name: "Vex:",
